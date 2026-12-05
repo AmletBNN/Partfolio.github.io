@@ -3,101 +3,211 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Мій сайт</title>
+<title>Анастасія — портфоліо</title>
 <style>
   :root {
-    --pink-50: #fff6f9;
-    --pink-100: #ffe4ec;
+    --pink-50: #fff7fa;
+    --pink-100: #ffe6ee;
+    --pink-200: #fbd0dd;
     --pink-300: #f5a3bd;
     --pink-500: #e0779a;
+    --pink-600: #c85d84;
     --text: #5b3d4a;
+    --muted: #8c6b79;
   }
+
   * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
   body {
     font-family: "Segoe UI", Roboto, Arial, sans-serif;
-    background: var(--pink-50);
+    background: linear-gradient(180deg, var(--pink-100) 0%, var(--pink-50) 40%);
     color: var(--text);
     line-height: 1.6;
+    min-height: 100vh;
   }
-  header {
-    background: var(--pink-100);
-    text-align: center;
-    padding: 2.5rem 1rem;
-  }
-  header h1 { font-size: 2.2rem; color: var(--pink-500); }
-  header p { color: var(--text); opacity: .8; }
 
+  /* ---------- Шапка ---------- */
+  header {
+    text-align: center;
+    padding: 4rem 1rem 3rem;
+  }
+  .avatar-mini {
+    width: 84px; height: 84px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #fff;
+    box-shadow: 0 6px 18px rgba(224,119,154,.3);
+    margin-bottom: 1rem;
+  }
+  header h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 2.6rem;
+    color: var(--pink-600);
+    font-weight: 600;
+    letter-spacing: .5px;
+  }
+  header p { color: var(--muted); margin-top: .4rem; }
+
+  /* ---------- Навигация ---------- */
   nav {
     position: sticky; top: 0; z-index: 10;
-    display: flex; justify-content: center; flex-wrap: wrap; gap: 1.5rem;
-    padding: 1rem; background: #fff;
-    box-shadow: 0 2px 10px rgba(224,119,154,.15);
+    display: flex; justify-content: center; flex-wrap: wrap; gap: .5rem;
+    padding: .8rem 1rem;
+    background: rgba(255,255,255,.85);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 2px 14px rgba(224,119,154,.15);
   }
-  nav a { color: var(--pink-500); text-decoration: none; font-weight: 600; }
-  nav a:hover { text-decoration: underline; }
+  nav a {
+    color: var(--pink-600);
+    text-decoration: none;
+    font-weight: 600;
+    padding: .45rem 1.1rem;
+    border-radius: 999px;
+    transition: background .2s, color .2s;
+  }
+  nav a:hover { background: var(--pink-100); }
 
-  section { max-width: 960px; margin: 0 auto; padding: 3rem 1.25rem; }
+  /* ---------- Секции ---------- */
+  section { max-width: 960px; margin: 0 auto; padding: 3.5rem 1.25rem; }
   h2 {
-    text-align: center; color: var(--pink-500);
-    font-size: 1.9rem; margin-bottom: 2rem;
+    text-align: center;
+    color: var(--pink-600);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 2rem;
+    font-weight: 600;
+    margin-bottom: .4rem;
+  }
+  .subtitle {
+    text-align: center;
+    color: var(--muted);
+    margin-bottom: 2.2rem;
   }
 
-  .frame {
-    border: 3px solid var(--pink-300);
-    border-radius: 20px;
+  /* Общая рамка */
+  .card {
     background: #fff;
-    padding: 1.5rem;
-    box-shadow: 0 6px 20px rgba(245,163,189,.25);
+    border: 2px solid var(--pink-300);
+    border-radius: 24px;
+    padding: 2rem;
+    box-shadow: 0 10px 30px rgba(245,163,189,.25);
   }
 
-  /* Про мене */
-  .about { display: flex; gap: 2rem; align-items: center; flex-wrap: wrap; }
+  /* ---------- Про мене ---------- */
+  .about {
+    display: flex; gap: 2.5rem; align-items: center; flex-wrap: wrap;
+  }
   .photo {
-    flex: 0 0 220px; height: 260px;
-    border: 2px dashed var(--pink-300);
-    border-radius: 16px;
+    flex: 0 0 240px;
+    aspect-ratio: 3 / 4;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 3px solid var(--pink-200);
     background: var(--pink-100);
-    display: flex; align-items: center; justify-content: center;
-    overflow: hidden; color: var(--pink-500);
-    text-align: center; padding: 1rem;
+    box-shadow: 0 8px 20px rgba(224,119,154,.2);
   }
-  .photo img { width: 100%; height: 100%; object-fit: cover; }
-  .about-text { flex: 1; min-width: 250px; }
-  .about-text h3 { color: var(--pink-500); margin-bottom: .5rem; }
+  .photo img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .about-text { flex: 1; min-width: 260px; }
+  .about-text h3 {
+    font-family: Georgia, "Times New Roman", serif;
+    color: var(--pink-600);
+    font-size: 1.7rem;
+    margin-bottom: .6rem;
+  }
+  .about-text p { font-size: 1.05rem; color: var(--text); }
 
-  /* Роботи */
+  /* ---------- Роботи ---------- */
   .works {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 1.5rem;
-  justify-items: center;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.6rem;
   }
-.video-box {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 9 / 16;
-  background: #000;
-  overflow: hidden;
-}
-.video-box video {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  display: block;
-  background: #000;
-}
-.video-box .hint { pointer-events: none; text-align: center; padding: 1rem; }
-.video-box iframe {
-  position: absolute; inset: 0;
-  width: 100%; height: 100%; border: 0;
-}
+  .video-card {
+    background: #fff;
+    border: 2px solid var(--pink-300);
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 10px 26px rgba(245,163,189,.25);
+    transition: transform .25s, box-shadow .25s;
+  }
+  .video-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 16px 34px rgba(224,119,154,.35);
+  }
+  .video-box {
+    background: #000;
+    aspect-ratio: 9 / 16;
+  }
+  .video-box video {
+    width: 100%; height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+  .video-info {
+    padding: .9rem 1rem 1.1rem;
+    text-align: center;
+    color: var(--pink-600);
+    font-weight: 600;
+  }
+
+  /* ---------- Контакти ---------- */
+  .contacts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.4rem;
+  }
+  .contact {
+    display: flex; align-items: center; gap: 1rem;
+    text-decoration: none;
+    color: var(--text);
+    background: #fff;
+    border: 2px solid var(--pink-300);
+    border-radius: 20px;
+    padding: 1.2rem 1.4rem;
+    box-shadow: 0 8px 22px rgba(245,163,189,.22);
+    transition: transform .2s, box-shadow .2s;
+  }
+  .contact:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 28px rgba(224,119,154,.32);
+  }
+  .contact-icon {
+    flex: 0 0 46px; height: 46px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--pink-300), var(--pink-500));
+    color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700;
+    font-size: 1.1rem;
+  }
+  .contact strong { display: block; color: var(--pink-600); }
+  .contact span { font-size: .95rem; color: var(--muted); }
+
+  footer {
+    text-align: center;
+    padding: 2.2rem 1rem;
+    color: var(--muted);
+    font-size: .92rem;
+  }
+
+  @media (max-width: 600px) {
+    header h1 { font-size: 2rem; }
+    .about { flex-direction: column; }
+    .photo { flex: 0 0 auto; width: 200px; }
+    .card { padding: 1.4rem; }
+  }
 </style>
 </head>
 <body>
 
 <header>
   <h1>Привіт, я Анастасія</h1>
-  <p>Ласкаво просимо на мій сайт</p>
+  <p>Ласкаво просимо на моє портфоліо</p>
 </header>
 
 <nav>
@@ -109,15 +219,17 @@
 <!-- ПРО МЕНЕ -->
 <section id="about">
   <h2>Про мене</h2>
-  <div class="frame about">
+  <p class="subtitle">Трохи про те, хто я і чим займаюся</p>
+  <div class="card about">
     <div class="photo">
-      <!-- Щоб додати фото, замініть текст на: <img src="photo.jpg" alt="Фото"> -->
-      <span><p<img src="photo.jpg" alt="photo_2026-12-04_17-14-05"></photo_2026-12-04_17-14-05></span>
+      <img src="photo.jpg" alt="photo_2026-12-04_17-14-0">
     </div>
     <div class="about-text">
       <h3>Анастасія</h3>
       <p>
-        Привіт! Я Анастасія, і це мое партфоліо.
+        Привіт! Я Анастасія, і це моє портфоліо. Тут ви знайдете мої відео
+        та способи зі мною зв’язатися. Напишіть тут більше про себе: чим займаєтеся,
+        що вам подобається і чим хочете ділитися з людьми.
       </p>
     </div>
   </div>
@@ -126,21 +238,26 @@
 <!-- МОЇ РОБОТИ -->
 <section id="works">
   <h2>Мої роботи</h2>
+  <p class="subtitle">Натисніть на відео, щоб подивитися</p>
   <div class="works" id="works-list"></div>
 </section>
 
 <!-- КОНТАКТИ -->
 <section id="contacts">
   <h2>Контакти</h2>
+  <p class="subtitle">Пишіть, буду рада спілкуванню</p>
   <div class="contacts">
     <a class="contact" href="https://www.tiktok.com/@anastassiiaak" target="_blank" rel="noopener">
-      <div class="frame"><strong>TikTok</strong>@anastassiiaak</div>
+      <div class="contact-icon">TT</div>
+      <div><strong>TikTok</strong><span>@anastassiiaak</span></div>
     </a>
     <a class="contact" href="https://www.instagram.com/anastassiia.k" target="_blank" rel="noopener">
-      <div class="frame"><strong>Instagram</strong>@anastassiia.k</div>
+      <div class="contact-icon">IG</div>
+      <div><strong>Instagram</strong><span>@anastassiia.k</span></div>
     </a>
     <a class="contact" href="https://t.me/anassstasyyaa" target="_blank" rel="noopener">
-      <div class="frame"><strong>Telegram</strong>@anassstasyyaa</div>
+      <div class="contact-icon">TG</div>
+      <div><strong>Telegram</strong><span>@anassstasyyaa</span></div>
     </a>
   </div>
 </section>
@@ -151,12 +268,12 @@
   // ============================================
   // СПИСОК ВАШИХ ВІДЕО
   // Файли мають лежати в тій самій папці, що й index.html
+  // Додавайте нові рядки за зразком
   // ============================================
   const works = [
     { title: "Відео 1", file: "video1.mp4" },
     { title: "Відео 2", file: "video2.mp4" },
     { title: "Відео 3", file: "video3.mp4" },
-    // Додавайте нові рядки за зразком
   ];
 
   const list = document.getElementById("works-list");
@@ -178,7 +295,7 @@
 
     const info = document.createElement("div");
     info.className = "video-info";
-    info.innerHTML = `<h4>${work.title}</h4>`;
+    info.textContent = work.title;
 
     card.appendChild(box);
     card.appendChild(info);
