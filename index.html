@@ -285,11 +285,22 @@
     box.className = "video-box";
 
     const video = document.createElement("video");
-    video.src = work.file;
     video.controls = true;
     video.playsInline = true;
     video.preload = "metadata";
     video.setAttribute("aria-label", work.title);
+
+    // Браузер сам выберет формат, который умеет проигрывать
+    const base = work.file.replace(/\.[^.]+$/, "");
+    const srcMov = document.createElement("source");
+    srcMov.src = base + ".mov";
+    srcMov.type = "video/quicktime";
+    const srcMp4 = document.createElement("source");
+    srcMp4.src = base + ".mp4";
+    srcMp4.type = "video/mp4";
+
+    video.appendChild(srcMov);
+    video.appendChild(srcMp4);
     box.appendChild(video);
 
     const info = document.createElement("div");
