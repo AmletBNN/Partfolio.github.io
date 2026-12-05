@@ -67,69 +67,36 @@
 
   /* Роботи */
   .works {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-    gap: 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+  justify-items: center;
   }
-  .video-card {
-    border: 3px solid var(--pink-300);
-    border-radius: 20px;
-    background: #fff;
-    overflow: hidden;
-    display: flex; flex-direction: column;
-    box-shadow: 0 6px 20px rgba(245,163,189,.25);
-  }
-  .video-box {
-    position: relative;
-    aspect-ratio: 9 / 16;
-    background: var(--pink-100);
-    cursor: pointer;
-    display: flex; align-items: center; justify-content: center;
-    color: var(--pink-500); font-weight: 600;
-  }
-  .video-box .hint { pointer-events: none; text-align: center; }
-  .video-box iframe {
-    position: absolute; inset: 0;
-    width: 100%; height: 100%; border: 0;
-  }
-  .video-info { padding: 1rem; text-align: center; }
-  .video-info h4 { margin-bottom: .75rem; }
-  .btn {
-    display: inline-block;
-    background: var(--pink-500); color: #fff;
-    text-decoration: none; font-weight: 600;
-    padding: .6rem 1.4rem; border-radius: 999px;
-    transition: background .2s;
-  }
-  .btn:hover { background: var(--pink-300); }
-
-  /* Контакти */
-  .contacts {
-    display: flex; justify-content: center; flex-wrap: wrap; gap: 1.5rem;
-  }
-  .contact {
-    width: 180px; text-align: center; text-decoration: none; color: var(--text);
-    transition: transform .2s;
-  }
-  .contact:hover { transform: translateY(-4px); }
-  .contact .frame { padding: 1.25rem; }
-  .contact strong { display: block; color: var(--pink-500); font-size: 1.1rem; }
-
-  footer {
-    text-align: center; padding: 2rem 1rem;
-    background: var(--pink-100); color: var(--text); font-size: .9rem;
-  }
-
-  @media (max-width: 600px) {
-    header h1 { font-size: 1.7rem; }
-    .photo { flex: 0 0 100%; }
-  }
+.video-box {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  background: #000;
+  overflow: hidden;
+}
+.video-box video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  background: #000;
+}
+.video-box .hint { pointer-events: none; text-align: center; padding: 1rem; }
+.video-box iframe {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%; border: 0;
+}
 </style>
 </head>
 <body>
 
 <header>
-  <h1>Привіт, я Даніїл</h1>
+  <h1>Привіт, я Анастасія</h1>
   <p>Ласкаво просимо на мій сайт</p>
 </header>
 
@@ -145,13 +112,12 @@
   <div class="frame about">
     <div class="photo">
       <!-- Щоб додати фото, замініть текст на: <img src="photo.jpg" alt="Фото"> -->
-      <span>Тут буде ваше фото</span>
+      <span><p<img src="photo.jpg" alt="photo_2026-12-04_17-14-05.jpg"></photo_2026-12-04_17-14-05></span>
     </div>
     <div class="about-text">
-      <h3>Даніїл</h3>
+      <h3>Анастасія</h3>
       <p>
-        Напишіть тут трохи про себе: чим ви займаєтеся, що вам подобається,
-        які цілі ви ставите перед собою і чим хочете ділитися з людьми.
+        Привіт! Я Анастасія, і це мое партфоліо.
       </p>
     </div>
   </div>
@@ -167,68 +133,52 @@
 <section id="contacts">
   <h2>Контакти</h2>
   <div class="contacts">
-    <a class="contact" href="https://www.tiktok.com/@your_tiktok" target="_blank" rel="noopener">
-      <div class="frame"><strong>TikTok</strong>@your_tiktok</div>
+    <a class="contact" href="https://www.tiktok.com/@anastassiiaak" target="_blank" rel="noopener">
+      <div class="frame"><strong>TikTok</strong>@anastassiiaak</div>
     </a>
-    <a class="contact" href="https://www.instagram.com/your_instagram" target="_blank" rel="noopener">
-      <div class="frame"><strong>Instagram</strong>@your_instagram</div>
+    <a class="contact" href="https://www.instagram.com/anastassiia.k" target="_blank" rel="noopener">
+      <div class="frame"><strong>Instagram</strong>@anastassiia.k</div>
     </a>
-    <a class="contact" href="https://t.me/your_telegram" target="_blank" rel="noopener">
-      <div class="frame"><strong>Telegram</strong>@your_telegram</div>
+    <a class="contact" href="https://t.me/anassstasyyaa" target="_blank" rel="noopener">
+      <div class="frame"><strong>Telegram</strong>@anassstasyyaa</div>
     </a>
   </div>
 </section>
 
-<footer>© Даніїл. Усі права захищені.</footer>
+<footer>© Анастасія. Усі права захищені.</footer>
 
 <script>
   // ============================================
   // СПИСОК ВАШИХ ВІДЕО
-  // Вставте посилання на відео з TikTok (скопіюйте посилання з застосунку або браузера)
+  // Файли мають лежати в тій самій папці, що й index.html
   // ============================================
   const works = [
-    { title: "Відео 1", url: "https://www.tiktok.com/@your_tiktok/video/7300000000000000001" },
-    { title: "Відео 2", url: "https://www.tiktok.com/@your_tiktok/video/7300000000000000002" },
-    { title: "Відео 3", url: "https://www.tiktok.com/@your_tiktok/video/7300000000000000003" },
+    { title: "Відео 1", file: "video1.mp4" },
+    { title: "Відео 2", file: "video2.mp4" },
+    { title: "Відео 3", file: "video3.mp4" },
+    // Додавайте нові рядки за зразком
   ];
-
-  // Дістаємо ID відео з посилання
-  function getVideoId(url) {
-    const match = url.match(/video\/(\d+)/);
-    return match ? match[1] : null;
-  }
 
   const list = document.getElementById("works-list");
 
   works.forEach(work => {
-    const id = getVideoId(work.url);
-
     const card = document.createElement("div");
     card.className = "video-card";
 
     const box = document.createElement("div");
     box.className = "video-box";
-    box.innerHTML = '<div class="hint">▶<br>Наведіть або натисніть,<br>щоб дивитися</div>';
 
-    // Відео завантажується з серверів TikTok лише при наведенні або натисканні
-    let loaded = false;
-    const loadVideo = () => {
-      if (loaded || !id) return;
-      loaded = true;
-      const iframe = document.createElement("iframe");
-      iframe.src = `https://www.tiktok.com/embed/v2/${id}`;
-      iframe.allow = "autoplay; fullscreen";
-      iframe.allowFullscreen = true;
-      box.innerHTML = "";
-      box.appendChild(iframe);
-    };
-    box.addEventListener("mouseenter", loadVideo);
-    box.addEventListener("click", loadVideo);
+    const video = document.createElement("video");
+    video.src = work.file;
+    video.controls = true;
+    video.playsInline = true;
+    video.preload = "metadata";
+    video.setAttribute("aria-label", work.title);
+    box.appendChild(video);
 
     const info = document.createElement("div");
     info.className = "video-info";
-    info.innerHTML = `<h4>${work.title}</h4>
-      <a class="btn" href="${work.url}" target="_blank" rel="noopener">Перейти до відео</a>`;
+    info.innerHTML = `<h4>${work.title}</h4>`;
 
     card.appendChild(box);
     card.appendChild(info);
