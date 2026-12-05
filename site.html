@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Мій сайт</title>
+<style>
+  :root {
+    --pink-50: #fff6f9;
+    --pink-100: #ffe4ec;
+    --pink-300: #f5a3bd;
+    --pink-500: #e0779a;
+    --text: #5b3d4a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    background: var(--pink-50);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  header {
+    background: var(--pink-100);
+    text-align: center;
+    padding: 2.5rem 1rem;
+  }
+  header h1 { font-size: 2.2rem; color: var(--pink-500); }
+  header p { color: var(--text); opacity: .8; }
+
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    display: flex; justify-content: center; flex-wrap: wrap; gap: 1.5rem;
+    padding: 1rem; background: #fff;
+    box-shadow: 0 2px 10px rgba(224,119,154,.15);
+  }
+  nav a { color: var(--pink-500); text-decoration: none; font-weight: 600; }
+  nav a:hover { text-decoration: underline; }
+
+  section { max-width: 960px; margin: 0 auto; padding: 3rem 1.25rem; }
+  h2 {
+    text-align: center; color: var(--pink-500);
+    font-size: 1.9rem; margin-bottom: 2rem;
+  }
+
+  .frame {
+    border: 3px solid var(--pink-300);
+    border-radius: 20px;
+    background: #fff;
+    padding: 1.5rem;
+    box-shadow: 0 6px 20px rgba(245,163,189,.25);
+  }
+
+  /* Про мене */
+  .about { display: flex; gap: 2rem; align-items: center; flex-wrap: wrap; }
+  .photo {
+    flex: 0 0 220px; height: 260px;
+    border: 2px dashed var(--pink-300);
+    border-radius: 16px;
+    background: var(--pink-100);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden; color: var(--pink-500);
+    text-align: center; padding: 1rem;
+  }
+  .photo img { width: 100%; height: 100%; object-fit: cover; }
+  .about-text { flex: 1; min-width: 250px; }
+  .about-text h3 { color: var(--pink-500); margin-bottom: .5rem; }
+
+  /* Роботи */
+  .works {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+  .video-card {
+    border: 3px solid var(--pink-300);
+    border-radius: 20px;
+    background: #fff;
+    overflow: hidden;
+    display: flex; flex-direction: column;
+    box-shadow: 0 6px 20px rgba(245,163,189,.25);
+  }
+  .video-box {
+    position: relative;
+    aspect-ratio: 9 / 16;
+    background: var(--pink-100);
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--pink-500); font-weight: 600;
+  }
+  .video-box .hint { pointer-events: none; text-align: center; }
+  .video-box iframe {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%; border: 0;
+  }
+  .video-info { padding: 1rem; text-align: center; }
+  .video-info h4 { margin-bottom: .75rem; }
+  .btn {
+    display: inline-block;
+    background: var(--pink-500); color: #fff;
+    text-decoration: none; font-weight: 600;
+    padding: .6rem 1.4rem; border-radius: 999px;
+    transition: background .2s;
+  }
+  .btn:hover { background: var(--pink-300); }
+
+  /* Контакти */
+  .contacts {
+    display: flex; justify-content: center; flex-wrap: wrap; gap: 1.5rem;
+  }
+  .contact {
+    width: 180px; text-align: center; text-decoration: none; color: var(--text);
+    transition: transform .2s;
+  }
+  .contact:hover { transform: translateY(-4px); }
+  .contact .frame { padding: 1.25rem; }
+  .contact strong { display: block; color: var(--pink-500); font-size: 1.1rem; }
+
+  footer {
+    text-align: center; padding: 2rem 1rem;
+    background: var(--pink-100); color: var(--text); font-size: .9rem;
+  }
+
+  @media (max-width: 600px) {
+    header h1 { font-size: 1.7rem; }
+    .photo { flex: 0 0 100%; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Привіт, я Даніїл</h1>
+  <p>Ласкаво просимо на мій сайт</p>
+</header>
+
+<nav>
+  <a href="#about">Про мене</a>
+  <a href="#works">Мої роботи</a>
+  <a href="#contacts">Контакти</a>
+</nav>
+
+<!-- ПРО МЕНЕ -->
+<section id="about">
+  <h2>Про мене</h2>
+  <div class="frame about">
+    <div class="photo">
+      <!-- Щоб додати фото, замініть текст на: <img src="photo.jpg" alt="Фото"> -->
+      <span>Тут буде ваше фото</span>
+    </div>
+    <div class="about-text">
+      <h3>Даніїл</h3>
+      <p>
+        Напишіть тут трохи про себе: чим ви займаєтеся, що вам подобається,
+        які цілі ви ставите перед собою і чим хочете ділитися з людьми.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- МОЇ РОБОТИ -->
+<section id="works">
+  <h2>Мої роботи</h2>
+  <div class="works" id="works-list"></div>
+</section>
+
+<!-- КОНТАКТИ -->
+<section id="contacts">
+  <h2>Контакти</h2>
+  <div class="contacts">
+    <a class="contact" href="https://www.tiktok.com/@your_tiktok" target="_blank" rel="noopener">
+      <div class="frame"><strong>TikTok</strong>@your_tiktok</div>
+    </a>
+    <a class="contact" href="https://www.instagram.com/your_instagram" target="_blank" rel="noopener">
+      <div class="frame"><strong>Instagram</strong>@your_instagram</div>
+    </a>
+    <a class="contact" href="https://t.me/your_telegram" target="_blank" rel="noopener">
+      <div class="frame"><strong>Telegram</strong>@your_telegram</div>
+    </a>
+  </div>
+</section>
+
+<footer>© Даніїл. Усі права захищені.</footer>
+
+<script>
+  // ============================================
+  // СПИСОК ВАШИХ ВІДЕО
+  // Вставте посилання на відео з TikTok (скопіюйте посилання з застосунку або браузера)
+  // ============================================
+  const works = [
+    { title: "Відео 1", url: "https://www.tiktok.com/@your_tiktok/video/7300000000000000001" },
+    { title: "Відео 2", url: "https://www.tiktok.com/@your_tiktok/video/7300000000000000002" },
+    { title: "Відео 3", url: "https://www.tiktok.com/@your_tiktok/video/7300000000000000003" },
+  ];
+
+  // Дістаємо ID відео з посилання
+  function getVideoId(url) {
+    const match = url.match(/video\/(\d+)/);
+    return match ? match[1] : null;
+  }
+
+  const list = document.getElementById("works-list");
+
+  works.forEach(work => {
+    const id = getVideoId(work.url);
+
+    const card = document.createElement("div");
+    card.className = "video-card";
+
+    const box = document.createElement("div");
+    box.className = "video-box";
+    box.innerHTML = '<div class="hint">▶<br>Наведіть або натисніть,<br>щоб дивитися</div>';
+
+    // Відео завантажується з серверів TikTok лише при наведенні або натисканні
+    let loaded = false;
+    const loadVideo = () => {
+      if (loaded || !id) return;
+      loaded = true;
+      const iframe = document.createElement("iframe");
+      iframe.src = `https://www.tiktok.com/embed/v2/${id}`;
+      iframe.allow = "autoplay; fullscreen";
+      iframe.allowFullscreen = true;
+      box.innerHTML = "";
+      box.appendChild(iframe);
+    };
+    box.addEventListener("mouseenter", loadVideo);
+    box.addEventListener("click", loadVideo);
+
+    const info = document.createElement("div");
+    info.className = "video-info";
+    info.innerHTML = `<h4>${work.title}</h4>
+      <a class="btn" href="${work.url}" target="_blank" rel="noopener">Перейти до відео</a>`;
+
+    card.appendChild(box);
+    card.appendChild(info);
+    list.appendChild(card);
+  });
+</script>
+
+</body>
+</html>
