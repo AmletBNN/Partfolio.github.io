@@ -323,6 +323,66 @@
 .flip-front .flip-text {
   font-size: 1.2rem;
 }
+  /* ---------- З чим я працюю ---------- */
+.skills-title {
+  text-align: center;
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--pink-600);
+  font-size: 1.6rem;
+  font-weight: 600;
+  margin-bottom: 28px;
+  letter-spacing: .3px;
+}
+.skills {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 18px;
+  list-style: none;
+}
+.skill {
+  position: relative;
+  background: #fff;
+  border: 2px solid var(--pink-300);
+  border-radius: 20px;
+  padding: 26px 18px 22px;
+  text-align: center;
+  box-shadow: 0 8px 22px rgba(245,163,189,.22);
+  overflow: hidden;
+  transition: transform .25s, box-shadow .25s;
+}
+.skill::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 6px;
+  background: linear-gradient(90deg, var(--pink-300), var(--pink-500));
+}
+.skill:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 32px rgba(224,119,154,.32);
+}
+.skill-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--pink-300), var(--pink-500));
+  color: #fff;
+  font-weight: 700;
+  font-size: .95rem;
+  margin-bottom: 14px;
+}
+.skill-name {
+  color: var(--pink-600);
+  font-weight: 700;
+  font-size: 1.02rem;
+  line-height: 1.35;
+}
+@media (prefers-reduced-motion: reduce) {
+  .skill { transition: none; }
+
 </style>
 </head>
 <body>
@@ -426,6 +486,32 @@
       <div><strong>Telegram</strong><span>@anassstasyyaa</span></div>
     </a>
   </div>
+  <!-- З ЧИМ Я ПРАЦЮЮ -->
+<section id="skills">
+  <h2 class="skills-title">З чим я працюю</h2>
+  <ul class="skills">
+    <li class="skill">
+      <span class="skill-num">1</span>
+      <div class="skill-name">Догляд за волоссям</div>
+    </li>
+    <li class="skill">
+      <span class="skill-num">2</span>
+      <div class="skill-name">Декоративна косметика</div>
+    </li>
+    <li class="skill">
+      <span class="skill-num">3</span>
+      <div class="skill-name">Техніка для волосся</div>
+    </li>
+    <li class="skill">
+      <span class="skill-num">4</span>
+      <div class="skill-name">Прикраси та аксесуари</div>
+    </li>
+    <li class="skill">
+      <span class="skill-num">5</span>
+      <div class="skill-name">Одяг</div>
+    </li>
+  </ul>
+</section>
 </section>
 
 <footer>© Анастасія. Усі права захищені.</footer>
