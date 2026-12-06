@@ -305,6 +305,24 @@
 @media (prefers-reduced-motion: reduce) {
   .flip-inner { transition: none; }
 }
+  .flip-front {
+  background: linear-gradient(135deg, var(--pink-100) 0%, var(--pink-200) 100%);
+  border-color: var(--pink-300);
+}
+.flip-back {
+  background: linear-gradient(135deg, var(--pink-300) 0%, var(--pink-500) 100%);
+}
+.flip-back .flip-text {
+  color: #fff;
+}
+  .flip-text {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--pink-600);
+}
+.flip-front .flip-text {
+  font-size: 1.2rem;
+}
 </style>
 </head>
 <body>
