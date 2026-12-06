@@ -381,7 +381,17 @@
   line-height: 1.35;
 }
 @media (prefers-reduced-motion: reduce) {
-  .skill { transition: none; }
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 18px;
+  list-style: none;
+  padding: 0;
+}
+.skill {
+  flex: 0 1 180px;
+}
 
 </style>
 </head>
@@ -395,6 +405,7 @@
 <nav>
   <a href="#about">Про мене</a>
   <a href="#works">Мої роботи</a>
+  <a href="#skills">З чим я працюю</a>
   <a href="#contacts">Контакти та Співпраця</a>
 </nav>
 
