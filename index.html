@@ -18,7 +18,6 @@
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
-
   html { scroll-behavior: smooth; }
 
   body {
@@ -30,18 +29,7 @@
   }
 
   /* ---------- Шапка ---------- */
-  header {
-    text-align: center;
-    padding: 4rem 1rem 3rem;
-  }
-  .avatar-mini {
-    width: 84px; height: 84px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 3px solid #fff;
-    box-shadow: 0 6px 18px rgba(224,119,154,.3);
-    margin-bottom: 1rem;
-  }
+  header { text-align: center; padding: 4rem 1rem 3rem; }
   header h1 {
     font-family: Georgia, "Times New Roman", serif;
     font-size: 2.6rem;
@@ -80,13 +68,8 @@
     font-weight: 600;
     margin-bottom: .4rem;
   }
-  .subtitle {
-    text-align: center;
-    color: var(--muted);
-    margin-bottom: 2.2rem;
-  }
+  .subtitle { text-align: center; color: var(--muted); margin-bottom: 2.2rem; }
 
-  /* Общая рамка */
   .card {
     background: #fff;
     border: 2px solid var(--pink-300);
@@ -96,9 +79,7 @@
   }
 
   /* ---------- Про мене ---------- */
-  .about {
-    display: flex; gap: 2.5rem; align-items: center; flex-wrap: wrap;
-  }
+  .about { display: flex; gap: 2.5rem; align-items: center; flex-wrap: wrap; }
   .photo {
     flex: 0 0 240px;
     aspect-ratio: 3 / 4;
@@ -108,11 +89,7 @@
     background: var(--pink-100);
     box-shadow: 0 8px 20px rgba(224,119,154,.2);
   }
-  .photo img {
-    width: 100%; height: 100%;
-    object-fit: cover;
-    display: block;
-  }
+  .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .about-text { flex: 1; min-width: 260px; }
   .about-text h3 {
     font-family: Georgia, "Times New Roman", serif;
@@ -120,133 +97,17 @@
     font-size: 1.7rem;
     margin-bottom: .6rem;
   }
-  .about-text p { font-size: 1.05rem; color: var(--text); }
+  .about-text p { font-size: 1.05rem; color: var(--text); margin-bottom: .8rem; }
 
-  /* ---------- Роботи ---------- */
-  .works {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-    gap: 1.6rem;
-    align-items: start;
-  }
-  .video-card {
-    background: #fff;
-    border: 4px solid var(--pink-300);
-    border-radius: 22px;
-    overflow: hidden;
-    box-shadow: 0 10px 26px rgba(245,163,189,.3);
-    transition: transform .25s, box-shadow .25s;
-  }
-  .video-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 16px 34px rgba(200,93,132,.35);
-  }
-  .video-top {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 12px 14px 4px;
-  }
-  .video-label {
-    color: var(--pink-600);
-    font-weight: 700;
-    font-size: 1rem;
-  }
-  .heart {
-    position: relative;
-    width: 58px;
-    height: 52px;
-    margin-top: 4px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--pink-600);
-  }
-  .heart svg {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-  }
-  .heart span {
-    position: relative;
-    font-weight: 800;
-    font-size: 1.05rem;
-    line-height: 1;
-    color: #fff;
-  }
-  .video-box {
-    background: #000;
-    aspect-ratio: 9 / 16;
-  }
-  .video-box video {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    display: block;
-  }
-
-  /* ---------- Контакти ---------- */
-  .contacts {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 1.4rem;
-  }
-  .contact {
-    display: flex; align-items: center; gap: 1rem;
-    text-decoration: none;
-    color: var(--text);
-    background: #fff;
-    border: 2px solid var(--pink-300);
-    border-radius: 20px;
-    padding: 1.2rem 1.4rem;
-    box-shadow: 0 8px 22px rgba(245,163,189,.22);
-    transition: transform .2s, box-shadow .2s;
-  }
-  .contact:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 14px 28px rgba(224,119,154,.32);
-  }
-  .contact-icon {
-    flex: 0 0 46px; height: 46px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, var(--pink-300), var(--pink-500));
-    color: #fff;
-    display: flex; align-items: center; justify-content: center;
-    font-weight: 700;
-    font-size: 1.1rem;
-  }
-  .contact strong { display: block; color: var(--pink-600); }
-  .contact span { font-size: .95rem; color: var(--muted); }
-
-  footer {
-    text-align: center;
-    padding: 2.2rem 1rem;
-    color: var(--muted);
-    font-size: .92rem;
-  }
-
-  /* ---------- Плашки «Знімаю» / «Пишу звук» ---------- */
-  .tags-wrap { margin-top: 28px; text-align: center; }
+  /* ---------- Плашки «Мої пристрої» ---------- */
+  .tags-wrap { margin-top: 36px; text-align: center; }
   .tags-title { color: var(--muted); margin-bottom: 16px; }
-  .tags {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 20px;
-  }
-  .flip {
-    width: 260px;
-    height: 130px;
-    perspective: 1000px;
-    cursor: pointer;
-    outline: none;
-  }
+  .tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
+  .flip { width: 260px; height: 130px; perspective: 1000px; cursor: pointer; outline: none; }
   .flip:focus-visible { border-radius: 20px; outline: 2px solid var(--pink-500); outline-offset: 4px; }
   .flip-inner {
     position: relative;
-    width: 100%;
-    height: 100%;
+    width: 100%; height: 100%;
     transition: transform .7s cubic-bezier(.2,.75,.2,1);
     transform-style: preserve-3d;
   }
@@ -267,42 +128,48 @@
     padding: 16px;
     text-align: center;
   }
-  .flip-front {
-    background: linear-gradient(135deg, var(--pink-100) 0%, var(--pink-200) 100%);
-  }
+  .flip-front { background: linear-gradient(135deg, var(--pink-100) 0%, var(--pink-200) 100%); }
   .flip-back {
     transform: rotateY(180deg);
     background: linear-gradient(135deg, var(--pink-300) 0%, var(--pink-500) 100%);
   }
   .flip-icon {
-    width: 52px;
-    height: 52px;
+    width: 52px; height: 52px;
     border-radius: 50%;
     background: linear-gradient(135deg, var(--pink-300), var(--pink-500));
     color: #fff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    display: flex; align-items: center; justify-content: center;
   }
   .flip-icon svg { width: 26px; height: 26px; }
-  .flip-label {
-    color: var(--pink-600);
-    font-weight: 700;
-    font-size: 1.05rem;
-  }
-  .flip-hint {
-    color: var(--muted);
-    font-size: .78rem;
-  }
-  .flip-text {
-    font-size: 1.25rem;
-    font-weight: 700;
-    color: var(--pink-600);
-  }
-  .flip-front .flip-text { font-size: 1.2rem; }
-  .flip-back .flip-text { color: #fff; }
+  .flip-label { color: var(--pink-600); font-weight: 700; font-size: 1.2rem; }
+  .flip-text { font-size: 1.1rem; font-weight: 700; color: #fff; }
 
-    /* ---------- З чим я працюю ---------- */
+  /* ---------- Роботи ---------- */
+  .works { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.6rem; align-items: start; }
+  .video-card {
+    background: #fff;
+    border: 4px solid var(--pink-300);
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 10px 26px rgba(245,163,189,.3);
+    transition: transform .25s, box-shadow .25s;
+  }
+  .video-card:hover { transform: translateY(-5px); box-shadow: 0 16px 34px rgba(200,93,132,.35); }
+  .video-top { display: flex; flex-direction: column; align-items: center; padding: 12px 14px 4px; }
+  .video-label { color: var(--pink-600); font-weight: 700; font-size: 1rem; }
+  .heart {
+    position: relative;
+    width: 58px; height: 52px;
+    margin-top: 4px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--pink-600);
+  }
+  .heart svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .heart span { position: relative; font-weight: 800; font-size: 1.05rem; line-height: 1; color: #fff; }
+  .video-box { background: #000; aspect-ratio: 9 / 16; }
+  .video-box video { width: 100%; height: 100%; object-fit: contain; display: block; }
+
+  /* ---------- З чим я працюю ---------- */
   .skills-title {
     text-align: center;
     font-family: Georgia, "Times New Roman", serif;
@@ -339,16 +206,12 @@
     height: 6px;
     background: linear-gradient(90deg, var(--pink-300), var(--pink-500));
   }
-  .skill:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 16px 32px rgba(224,119,154,.32);
-  }
+  .skill:hover { transform: translateY(-5px); box-shadow: 0 16px 32px rgba(224,119,154,.32); }
   .skill-num {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 36px;
-    height: 36px;
+    width: 36px; height: 36px;
     border-radius: 50%;
     background: linear-gradient(135deg, var(--pink-300), var(--pink-500));
     color: #fff;
@@ -356,25 +219,49 @@
     font-size: .95rem;
     margin-bottom: 14px;
   }
-  .skill-name {
-    color: var(--pink-600);
-    font-weight: 700;
-    font-size: 1.02rem;
-    line-height: 1.35;
-  }
+  .skill-name { color: var(--pink-600); font-weight: 700; font-size: 1.02rem; line-height: 1.35; }
 
+  /* ---------- Контакти ---------- */
+  .contacts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.4rem; }
+  .contact {
+    display: flex; align-items: center; gap: 1rem;
+    text-decoration: none;
+    color: var(--text);
+    background: #fff;
+    border: 2px solid var(--pink-300);
+    border-radius: 20px;
+    padding: 1.2rem 1.4rem;
+    box-shadow: 0 8px 22px rgba(245,163,189,.22);
+    transition: transform .2s, box-shadow .2s;
+  }
+  .contact:hover { transform: translateY(-4px); box-shadow: 0 14px 28px rgba(224,119,154,.32); }
+  .contact-icon {
+    flex: 0 0 46px; height: 46px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--pink-300), var(--pink-500));
+    color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700;
+    font-size: 1.1rem;
+  }
+  .contact strong { display: block; color: var(--pink-600); }
+  .contact span { font-size: .95rem; color: var(--muted); }
+
+  footer { text-align: center; padding: 2.2rem 1rem; color: var(--muted); font-size: .92rem; }
+
+  /* ---------- Адаптив и анимации ---------- */
   @media (max-width: 860px) {
     .skills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 600px) {
+    header h1 { font-size: 2rem; }
+    .about { flex-direction: column; }
+    .photo { flex: 0 0 auto; width: 200px; }
+    .card { padding: 1.4rem; }
   }
   @media (prefers-reduced-motion: reduce) {
     .flip-inner, .skill, .video-card { transition: none; }
   }
-  #contacts {
-  width: 100%;
-  max-width: 960px;
-  margin: 0 auto;
-  display: block;
-}
 </style>
 </head>
 <body>
@@ -397,62 +284,58 @@
   <p class="subtitle">Трохи про те, хто я і чим займаюся</p>
   <div class="card about">
     <div class="photo">
-      <img src="photo.jpg" alt="photo.jpg">
+      <img src="photo.jpg" alt="Фото Анастасії">
     </div>
     <div class="about-text">
       <h3>Анастасія — UGC creator 🤍</h3>
-
- <p>Привіт! Я створюю контент, у якому краса — в деталях. <p>
-
- <p>Працюю з напрямами Beauty та Lifestyle. Люблю знімати естетичні відео, фотографувати, експериментувати з кадрами та створювати розмовний контент. <p>
-
- <p>Мені щиро подобається цей процес, тому до кожної зйомки я підходжу з натхненням, увагою до деталей і бажанням створювати красивий та цікавий контент. 
-      </p>
+      <p>Привіт! Я створюю контент, у якому краса — в деталях.</p>
+      <p>Працюю з напрямами Beauty та Lifestyle. Люблю знімати естетичні відео, фотографувати, експериментувати з кадрами та створювати розмовний контент.</p>
+      <p>Мені щиро подобається цей процес, тому до кожної зйомки я підходжу з натхненням, увагою до деталей і бажанням створювати красивий та цікавий контент.</p>
     </div>
   </div>
+
   <div class="tags-wrap">
-  <p class="tags-title">Мої пристрої</p>
-    <p class="tags-title">Натисніит щоб побачити</p>
-  <div class="tags">
+    <p class="tags-title">Мої пристрої · натисніть, щоб побачити</p>
+    <div class="tags">
 
-    <div class="flip" tabindex="0" role="button" aria-label="Знімаю" onclick="this.classList.toggle('is-flipped')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('is-flipped')}">
-      <div class="flip-inner">
-        <div class="flip-face flip-front">
-          <span class="flip-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/>
-              <circle cx="12" cy="13" r="4"/>
-            </svg>
-          </span>
-          <span class="flip-label">iPhone 17</span>
-        </div>
-        <div class="flip-face flip-back">
-          <span class="flip-text"> Для якісної та чіткої картинки.</span>
+      <div class="flip" tabindex="0" role="button" aria-label="iPhone 17" onclick="this.classList.toggle('is-flipped')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('is-flipped')}">
+        <div class="flip-inner">
+          <div class="flip-face flip-front">
+            <span class="flip-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/>
+                <circle cx="12" cy="13" r="4"/>
+              </svg>
+            </span>
+            <span class="flip-label">iPhone 17</span>
+          </div>
+          <div class="flip-face flip-back">
+            <span class="flip-text">Для якісної та чіткої картинки</span>
+          </div>
         </div>
       </div>
-    </div>
 
-    <div class="flip" tabindex="0" role="button" aria-label="Пишу звук" onclick="this.classList.toggle('is-flipped')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('is-flipped')}">
-      <div class="flip-inner">
-        <div class="flip-face flip-front">
-          <span class="flip-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="9" y="2" width="6" height="12" rx="3"/>
-              <path d="M5 10a7 7 0 0 0 14 0"/>
-              <line x1="12" y1="17" x2="12" y2="22"/>
-              <line x1="8" y1="22" x2="16" y2="22"/>
-            </svg>
-          </span>
-          <span class="flip-label">DJI Mic Mini</span>
-        </div>
-        <div class="flip-face flip-back">
-          <span class="flip-text">Для чистого й виразного звуку в розмовних відео.</span>
+      <div class="flip" tabindex="0" role="button" aria-label="DJI Mic Mini" onclick="this.classList.toggle('is-flipped')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('is-flipped')}">
+        <div class="flip-inner">
+          <div class="flip-face flip-front">
+            <span class="flip-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="2" width="6" height="12" rx="3"/>
+                <path d="M5 10a7 7 0 0 0 14 0"/>
+                <line x1="12" y1="17" x2="12" y2="22"/>
+                <line x1="8" y1="22" x2="16" y2="22"/>
+              </svg>
+            </span>
+            <span class="flip-label">DJI Mic Mini</span>
+          </div>
+          <div class="flip-face flip-back">
+            <span class="flip-text">Для чистого й виразного звуку в розмовних відео</span>
+          </div>
         </div>
       </div>
-    </div>
 
+    </div>
   </div>
-</div>
 </section>
 
 <!-- МОЇ РОБОТИ -->
@@ -461,30 +344,19 @@
   <p class="subtitle">Натисніть на відео, щоб подивитися</p>
   <div class="works" id="works-list"></div>
 </section>
-  <!-- З ЧИМ Я ПРАЦЮЮ -->
+
+<!-- З ЧИМ Я ПРАЦЮЮ -->
 <section id="skills">
   <h2 class="skills-title">З чим я працюю</h2>
   <ul class="skills">
-    <li class="skill">
-      <span class="skill-num">1</span>
-      <div class="skill-name">Догляд за волоссям</div>
-    </li>
-    <li class="skill">
-      <span class="skill-num">2</span>
-      <div class="skill-name">Декоративна косметика</div>
-    </li>
-    <li class="skill">
-      <span class="skill-num">3</span>
-      <div class="skill-name">Техніка для волосся</div>
-    </li>
-    <li class="skill">
-      <span class="skill-num">4</span>
-      <div class="skill-name">Прикраси та аксесуари</div>
-    </li>
-    <li class="skill">
-      <span class="skill-num">5</span>
-      <div class="skill-name">Одяг</div>
-    </li>
+    <li class="skill"><span class="skill-num">1</span><div class="skill-name">Догляд за волоссям</div></li>
+    <li class="skill"><span class="skill-num">2</span><div class="skill-name">Декоративна косметика</div></li>
+    <li class="skill"><span class="skill-num">3</span><div class="skill-name">Техніка для волосся</div></li>
+    <li class="skill"><span class="skill-num">4</span><div class="skill-name">Прикраси та аксесуари</div></li>
+    <li class="skill"><span class="skill-num">5</span><div class="skill-name">Одяг</div></li>
+  </ul>
+</section>
+
 <!-- КОНТАКТИ -->
 <section id="contacts">
   <h2>Контакти та Співпраця</h2>
@@ -503,14 +375,12 @@
       <div><strong>Telegram</strong><span>@anassstasyyaa</span></div>
     </a>
   </div>
-  </ul>
-</section>
 </section>
 
 <footer>© Анастасія. Усі права захищені.</footer>
 
 <script>
-  // Файлы лежат рядом с index.html
+  // Файли лежать поруч із index.html. Додавайте нові рядки за зразком.
   const works = [
     { title: "Відео 1", file: "video1.mp4" },
     { title: "Відео 2", file: "video2.mp4" },
@@ -520,8 +390,9 @@
     { title: "Відео 6", file: "video6.mp4" },
   ];
 
+  const HEART = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21C5 15 2 11 2 7.5 2 4.5 4.5 2.5 7 2.5c2 0 3.5 1.2 5 3 1.5-1.8 3-3 5-3 2.5 0 5 2 5 5 0 3.5-3 7.5-10 13.5z"/></svg>';
   const list = document.getElementById("works-list");
- const HEART = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21C5 15 2 11 2 7.5 2 4.5 4.5 2.5 7 2.5c2 0 3.5 1.2 5 3 1.5-1.8 3-3 5-3 2.5 0 5 2 5 5 0 3.5-3 7.5-10 13.5z"/></svg>';
+
   works.forEach((work, i) => {
     const card = document.createElement("div");
     card.className = "video-card";
