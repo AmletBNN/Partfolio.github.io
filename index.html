@@ -186,75 +186,6 @@
   object-fit: contain;
   display: block;
 }
-  /* ---------- З чим я працюю ---------- */
-.skills-title {
-  text-align: center;
-  font-family: Georgia, "Times New Roman", serif;
-  color: var(--pink-600);
-  font-size: 1.6rem;
-  font-weight: 600;
-  margin-bottom: 28px;
-  letter-spacing: .3px;
-}
-.skills {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-  gap: 18px;
-  list-style: none;
-}
-.skill {
-  position: relative;
-  background: #fff;
-  border: 2px solid var(--pink-300);
-  border-radius: 20px;
-  padding: 26px 18px 22px;
-  text-align: center;
-  box-shadow: 0 8px 22px rgba(245,163,189,.22);
-  overflow: hidden;
-  transition: transform .25s, box-shadow .25s;
-}
-.skill::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 6px;
-  background: linear-gradient(90deg, var(--pink-300), var(--pink-500));
-}
-.skill:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 16px 32px rgba(224,119,154,.32);
-}
-.skill-num {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, var(--pink-300), var(--pink-500));
-  color: #fff;
-  font-weight: 700;
-  font-size: .95rem;
-  margin-bottom: 14px;
-}
-.skill-name {
-  color: var(--pink-600);
-  font-weight: 700;
-  font-size: 1.02rem;
-  line-height: 1.35;
-}
-@media (prefers-reduced-motion: reduce) {
-.skills {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 18px;
-  list-style: none;
-  padding: 0;
-}
-.skill {
-  flex: 0 1 180px;
-}
 
   /* ---------- Контакти ---------- */
   .contacts {
@@ -391,6 +322,75 @@
 }
 .flip-front .flip-text {
   font-size: 1.2rem;
+}
+   /* ---------- З чим я працюю ---------- */
+.skills-title {
+  text-align: center;
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--pink-600);
+  font-size: 1.6rem;
+  font-weight: 600;
+  margin-bottom: 28px;
+  letter-spacing: .3px;
+}
+.skills {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 18px;
+  list-style: none;
+}
+.skill {
+  position: relative;
+  background: #fff;
+  border: 2px solid var(--pink-300);
+  border-radius: 20px;
+  padding: 26px 18px 22px;
+  text-align: center;
+  box-shadow: 0 8px 22px rgba(245,163,189,.22);
+  overflow: hidden;
+  transition: transform .25s, box-shadow .25s;
+}
+.skill::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 6px;
+  background: linear-gradient(90deg, var(--pink-300), var(--pink-500));
+}
+.skill:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 32px rgba(224,119,154,.32);
+}
+.skill-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--pink-300), var(--pink-500));
+  color: #fff;
+  font-weight: 700;
+  font-size: .95rem;
+  margin-bottom: 14px;
+}
+.skill-name {
+  color: var(--pink-600);
+  font-weight: 700;
+  font-size: 1.02rem;
+  line-height: 1.35;
+}
+@media (prefers-reduced-motion: reduce) {
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 18px;
+  list-style: none;
+  padding: 0;
+}
+.skill {
+  flex: 0 1 180px;
 }
 
 </style>
