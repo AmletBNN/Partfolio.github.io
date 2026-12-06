@@ -238,23 +238,48 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 16px;
+  gap: 20px;
 }
-.tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  background: #fff;
+.flip {
+  width: 260px;
+  height: 130px;
+  perspective: 1000px;
+  cursor: pointer;
+  outline: none;
+}
+.flip:focus-visible { border-radius: 20px; outline: 2px solid var(--pink-500); outline-offset: 4px; }
+.flip-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform .7s cubic-bezier(.2,.75,.2,1);
+  transform-style: preserve-3d;
+}
+.flip.is-flipped .flip-inner { transform: rotateY(180deg); }
+.flip-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
   border: 2px solid var(--pink-300);
-  border-radius: 999px;
-  padding: 10px 24px 10px 10px;
-  box-shadow: 0 8px 20px rgba(245,163,189,.25);
-  text-align: left;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 10px 24px rgba(245,163,189,.28);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px;
+  text-align: center;
 }
-.tag-icon {
-  flex: 0 0 40px;
-  width: 40px;
-  height: 40px;
+.flip-back {
+  transform: rotateY(180deg);
+  background: linear-gradient(135deg, #fff 0%, var(--pink-100) 100%);
+}
+.flip-icon {
+  width: 52px;
+  height: 52px;
   border-radius: 50%;
   background: linear-gradient(135deg, var(--pink-300), var(--pink-500));
   color: #fff;
@@ -262,27 +287,24 @@
   align-items: center;
   justify-content: center;
 }
-.tag-icon svg {
-  width: 22px;
-  height: 22px;
-}
-.tag small {
-  display: block;
-  color: var(--muted);
-  font-size: .8rem;
-  line-height: 1.2;
-}
-.tag strong {
-  display: block;
+.flip-icon svg { width: 26px; height: 26px; }
+.flip-label {
   color: var(--pink-600);
-  font-size: 1rem;
+  font-weight: 700;
+  font-size: 1.05rem;
 }
-  @media (max-width: 600px) {
-    header h1 { font-size: 2rem; }
-    .about { flex-direction: column; }
-    .photo { flex: 0 0 auto; width: 200px; }
-    .card { padding: 1.4rem; }
-  }
+.flip-text {
+  color: var(--text);
+  font-size: .95rem;
+  line-height: 1.5;
+}
+.flip-hint {
+  color: var(--muted);
+  font-size: .78rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  .flip-inner { transition: none; }
+}
 </style>
 </head>
 <body>
@@ -295,7 +317,7 @@
 <nav>
   <a href="#about">Про мене</a>
   <a href="#works">Мої роботи</a>
-  <a href="#contacts">Контакти та Спів праця</a>
+  <a href="#contacts">Контакти та Співпраця</a>
 </nav>
 
 <!-- ПРО МЕНЕ -->
@@ -318,34 +340,47 @@
     </div>
   </div>
   <div class="tags-wrap">
-  <p class="tags-title">Пристрої які я використовую</p>
+  <p class="tags-title">Підпис-заглушка</p>
   <div class="tags">
-    <div class="tag">
-      <span class="tag-icon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/>
-          <circle cx="12" cy="13" r="4"/>
-        </svg>
-      </span>
-      <div>
-        <small>Знімаю</small>
-        <strong>Знімаю на iPhone 17, працюю з мікрофоном Dji mic mini, тому гарантую якісну картинку і чистий звук</strong>
+
+    <div class="flip" tabindex="0" role="button" aria-label="Знімаю" onclick="this.classList.toggle('is-flipped')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('is-flipped')}">
+      <div class="flip-inner">
+        <div class="flip-face flip-front">
+          <span class="flip-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/>
+              <circle cx="12" cy="13" r="4"/>
+            </svg>
+          </span>
+          <span class="flip-label">Знімаю</span>
+          <span class="flip-hint">iPhone 17</span>
+        </div>
+        <div class="flip-face flip-back">
+          <span class="flip-text"> Для якісної та чіткої картинки.</span>
+        </div>
       </div>
     </div>
-    <div class="tag">
-      <span class="tag-icon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect x="9" y="2" width="6" height="12" rx="3"/>
-          <path d="M5 10a7 7 0 0 0 14 0"/>
-          <line x1="12" y1="17" x2="12" y2="22"/>
-          <line x1="8" y1="22" x2="16" y2="22"/>
-        </svg>
-      </span>
-      <div>
-        <small>Пишу звук</small>
-        <strong>Пишу звук використовуючи мікрофон DJI Mic Mini для запису чистого й якісного звуку. Увагу приділяю якості зображення та кожній деталі зйомки</strong>
+
+    <div class="flip" tabindex="0" role="button" aria-label="Пишу звук" onclick="this.classList.toggle('is-flipped')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('is-flipped')}">
+      <div class="flip-inner">
+        <div class="flip-face flip-front">
+          <span class="flip-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="2" width="6" height="12" rx="3"/>
+              <path d="M5 10a7 7 0 0 0 14 0"/>
+              <line x1="12" y1="17" x2="12" y2="22"/>
+              <line x1="8" y1="22" x2="16" y2="22"/>
+            </svg>
+          </span>
+          <span class="flip-label">Використовую мікрофон</span>
+          <span class="flip-hint">DJI Mic Mini</span>
+        </div>
+        <div class="flip-face flip-back">
+          <span class="flip-text">Для чистого й виразного звуку в розмовних відео.</span>
+        </div>
       </div>
     </div>
+
   </div>
 </div>
 </section>
@@ -359,8 +394,8 @@
 
 <!-- КОНТАКТИ -->
 <section id="contacts">
-  <h2>Контакти та Спів праця</h2>
-  <p class="subtitle">Пишіть для узгодження умов праці</p>
+  <h2>Контакти та Співпраця</h2>
+  <p class="subtitle">Пишіть для узгодження умов співпраці</p>
   <div class="contacts">
     <a class="contact" href="https://www.tiktok.com/@anastassiiaak" target="_blank" rel="noopener">
       <div class="contact-icon">TT</div>
