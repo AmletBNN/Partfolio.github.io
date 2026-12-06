@@ -140,16 +140,14 @@
     transform: translateY(-5px);
     box-shadow: 0 16px 34px rgba(224,119,154,.35);
   }
-  .video-box {
+.video-box {
   background: #000;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  aspect-ratio: 9 / 16;
 }
 .video-box video {
   width: 100%;
-  height: auto;
-  max-height: 560px;
+  height: 100%;
+  object-fit: contain;
   display: block;
 }
 
