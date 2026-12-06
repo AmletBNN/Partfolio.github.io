@@ -392,7 +392,7 @@
 
   const HEART = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21C5 15 2 11 2 7.5 2 4.5 4.5 2.5 7 2.5c2 0 3.5 1.2 5 3 1.5-1.8 3-3 5-3 2.5 0 5 2 5 5 0 3.5-3 7.5-10 13.5z"/></svg>';
   const list = document.getElementById("works-list");
-
+  const allVideos = [];
   works.forEach((work, i) => {
     const card = document.createElement("div");
     card.className = "video-card";
@@ -428,12 +428,21 @@
 
     // По нажатию скрываем обложку и запускаем видео
     cover.addEventListener("click", () => {
+      allVideos.forEach(v => {
+        if (v !== video) v.pause();
+      });
       cover.style.display = "none";
       video.style.display = "block";
       video.play();
     });
+    video.addEventListener("play", () => {
+      allVideos.forEach(v => {
+        if (v !== video) v.pause();
+      });
+    });
 
     box.appendChild(video);
+    allVideos.push(video);
     box.appendChild(cover);
     card.appendChild(top);
     card.appendChild(box);
