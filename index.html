@@ -123,69 +123,68 @@
   .about-text p { font-size: 1.05rem; color: var(--text); }
 
   /* ---------- Роботи ---------- */
-.works {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 1.6rem;
-  align-items: start;
-
+  .works {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.6rem;
+    align-items: start;
+  }
   .video-card {
-  background: #fff;
-  border: 4px solid var(--pink-300);
-  border-radius: 22px;
-  overflow: hidden;
-  box-shadow: 0 10px 26px rgba(245,163,189,.3);
-  transition: transform .25s, box-shadow .25s;
-}
-.video-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 16px 34px rgba(200,93,132,.35);
-}
-.video-top {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 12px 14px 4px;
-}
-.video-label {
-  color: var(--pink-600);
-  font-weight: 700;
-  font-size: 1rem;
-}
-.heart {
-  position: relative;
-  width: 58px;
-  height: 52px;
-  margin-top: 4px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--pink-600);
-}
-.heart svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-.heart span {
-  position: relative;
-  font-weight: 800;
-  font-size: 1.05rem;
-  line-height: 1;
-  color: #fff;
-}
-}
-.video-box {
-  background: #000;
-  aspect-ratio: 9 / 16;
-}
-.video-box video {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  display: block;
-}
+    background: #fff;
+    border: 4px solid var(--pink-300);
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 10px 26px rgba(245,163,189,.3);
+    transition: transform .25s, box-shadow .25s;
+  }
+  .video-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 16px 34px rgba(200,93,132,.35);
+  }
+  .video-top {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 12px 14px 4px;
+  }
+  .video-label {
+    color: var(--pink-600);
+    font-weight: 700;
+    font-size: 1rem;
+  }
+  .heart {
+    position: relative;
+    width: 58px;
+    height: 52px;
+    margin-top: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--pink-600);
+  }
+  .heart svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .heart span {
+    position: relative;
+    font-weight: 800;
+    font-size: 1.05rem;
+    line-height: 1;
+    color: #fff;
+  }
+  .video-box {
+    background: #000;
+    aspect-ratio: 9 / 16;
+  }
+  .video-box video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
 
   /* ---------- Контакти ---------- */
   .contacts {
@@ -226,173 +225,147 @@
     color: var(--muted);
     font-size: .92rem;
   }
-.tags-wrap {
-  margin-top: 28px;
-  text-align: center;
-}
-.tags-title {
-  color: var(--muted);
-  margin-bottom: 16px;
-}
-.tags {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 20px;
-}
-.flip {
-  width: 260px;
-  height: 130px;
-  perspective: 1000px;
-  cursor: pointer;
-  outline: none;
-}
-.flip:focus-visible { border-radius: 20px; outline: 2px solid var(--pink-500); outline-offset: 4px; }
-.flip-inner {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  transition: transform .7s cubic-bezier(.2,.75,.2,1);
-  transform-style: preserve-3d;
-}
-.flip.is-flipped .flip-inner { transform: rotateY(180deg); }
-.flip-face {
-  position: absolute;
-  inset: 0;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-  border: 2px solid var(--pink-300);
-  border-radius: 20px;
-  background: #fff;
-  box-shadow: 0 10px 24px rgba(245,163,189,.28);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  padding: 16px;
-  text-align: center;
-}
-.flip-back {
-  transform: rotateY(180deg);
-  background: linear-gradient(135deg, #fff 0%, var(--pink-100) 100%);
-}
-.flip-icon {
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, var(--pink-300), var(--pink-500));
-  color: #fff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.flip-icon svg { width: 26px; height: 26px; }
-.flip-label {
-  color: var(--pink-600);
-  font-weight: 700;
-  font-size: 1.05rem;
-}
-.flip-text {
-  color: var(--text);
-  font-size: .95rem;
-  line-height: 1.5;
-}
-.flip-hint {
-  color: var(--muted);
-  font-size: .78rem;
-}
-@media (prefers-reduced-motion: reduce) {
-  .flip-inner { transition: none; }
-}
-  .flip-front {
-  background: linear-gradient(135deg, var(--pink-100) 0%, var(--pink-200) 100%);
-  border-color: var(--pink-300);
-}
-.flip-back {
-  background: linear-gradient(135deg, var(--pink-300) 0%, var(--pink-500) 100%);
-}
-.flip-back .flip-text {
-  color: #fff;
-}
-  .flip-text {
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: var(--pink-600);
-}
-.flip-front .flip-text {
-  font-size: 1.2rem;
-}
-   /* ---------- З чим я працюю ---------- */
-.skills-title {
-  text-align: center;
-  font-family: Georgia, "Times New Roman", serif;
-  color: var(--pink-600);
-  font-size: 1.6rem;
-  font-weight: 600;
-  margin-bottom: 28px;
-  letter-spacing: .3px;
-}
-.skills {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-  gap: 18px;
-  list-style: none;
-}
-.skill {
-  position: relative;
-  background: #fff;
-  border: 2px solid var(--pink-300);
-  border-radius: 20px;
-  padding: 26px 18px 22px;
-  text-align: center;
-  box-shadow: 0 8px 22px rgba(245,163,189,.22);
-  overflow: hidden;
-  transition: transform .25s, box-shadow .25s;
-}
-.skill::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 6px;
-  background: linear-gradient(90deg, var(--pink-300), var(--pink-500));
-}
-.skill:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 16px 32px rgba(224,119,154,.32);
-}
-.skill-num {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, var(--pink-300), var(--pink-500));
-  color: #fff;
-  font-weight: 700;
-  font-size: .95rem;
-  margin-bottom: 14px;
-}
-.skill-name {
-  color: var(--pink-600);
-  font-weight: 700;
-  font-size: 1.02rem;
-  line-height: 1.35;
-}
-@media (prefers-reduced-motion: reduce) {
-.skills {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 18px;
-  list-style: none;
-  padding: 0;
-}
-.skill {
-  flex: 0 1 180px;
-}
 
+  /* ---------- Плашки «Знімаю» / «Пишу звук» ---------- */
+  .tags-wrap { margin-top: 28px; text-align: center; }
+  .tags-title { color: var(--muted); margin-bottom: 16px; }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+  }
+  .flip {
+    width: 260px;
+    height: 130px;
+    perspective: 1000px;
+    cursor: pointer;
+    outline: none;
+  }
+  .flip:focus-visible { border-radius: 20px; outline: 2px solid var(--pink-500); outline-offset: 4px; }
+  .flip-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform .7s cubic-bezier(.2,.75,.2,1);
+    transform-style: preserve-3d;
+  }
+  .flip.is-flipped .flip-inner { transform: rotateY(180deg); }
+  .flip-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border: 2px solid var(--pink-300);
+    border-radius: 20px;
+    box-shadow: 0 10px 24px rgba(245,163,189,.28);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 16px;
+    text-align: center;
+  }
+  .flip-front {
+    background: linear-gradient(135deg, var(--pink-100) 0%, var(--pink-200) 100%);
+  }
+  .flip-back {
+    transform: rotateY(180deg);
+    background: linear-gradient(135deg, var(--pink-300) 0%, var(--pink-500) 100%);
+  }
+  .flip-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--pink-300), var(--pink-500));
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .flip-icon svg { width: 26px; height: 26px; }
+  .flip-label {
+    color: var(--pink-600);
+    font-weight: 700;
+    font-size: 1.05rem;
+  }
+  .flip-hint {
+    color: var(--muted);
+    font-size: .78rem;
+  }
+  .flip-text {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--pink-600);
+  }
+  .flip-front .flip-text { font-size: 1.2rem; }
+  .flip-back .flip-text { color: #fff; }
+
+  /* ---------- З чим я працюю ---------- */
+  .skills-title {
+    text-align: center;
+    font-family: Georgia, "Times New Roman", serif;
+    color: var(--pink-600);
+    font-size: 1.6rem;
+    font-weight: 600;
+    margin-bottom: 28px;
+    letter-spacing: .3px;
+  }
+  .skills {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 18px;
+    list-style: none;
+    padding: 0;
+  }
+  .skill {
+    flex: 0 1 180px;
+    position: relative;
+    background: #fff;
+    border: 2px solid var(--pink-300);
+    border-radius: 20px;
+    padding: 26px 18px 22px;
+    text-align: center;
+    box-shadow: 0 8px 22px rgba(245,163,189,.22);
+    overflow: hidden;
+    transition: transform .25s, box-shadow .25s;
+  }
+  .skill::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 6px;
+    background: linear-gradient(90deg, var(--pink-300), var(--pink-500));
+  }
+  .skill:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 16px 32px rgba(224,119,154,.32);
+  }
+  .skill-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--pink-300), var(--pink-500));
+    color: #fff;
+    font-weight: 700;
+    font-size: .95rem;
+    margin-bottom: 14px;
+  }
+  .skill-name {
+    color: var(--pink-600);
+    font-weight: 700;
+    font-size: 1.02rem;
+    line-height: 1.35;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .flip-inner, .skill, .video-card { transition: none; }
+  }
 </style>
 </head>
 <body>
