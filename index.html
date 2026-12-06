@@ -418,6 +418,62 @@
     card.appendChild(box);
     list.appendChild(card);
   });
+    const works = [
+    { title: "Відео 1", file: "video1.mp4", cover: "cover1.jpg" },
+    { title: "Відео 2", file: "video2.mp4", cover: "cover2.jpg" },
+    { title: "Відео 3", file: "video3.mp4", cover: "cover3.jpg" },
+    { title: "Відео 4", file: "video4.mp4", cover: "cover4.jpg" },
+    { title: "Відео 5", file: "video5.mp4", cover: "cover5.jpg" },
+    { title: "Відео 6", file: "video6.mp4", cover: "cover6.jpg" },
+  ];
+
+  const HEART = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21C5 15 2 11 2 7.5 2 4.5 4.5 2.5 7 2.5c2 0 3.5 1.2 5 3 1.5-1.8 3-3 5-3 2.5 0 5 2 5 5 0 3.5-3 7.5-10 13.5z"/></svg>';
+  const list = document.getElementById("works-list");
+
+  works.forEach((work, i) => {
+    const card = document.createElement("div");
+    card.className = "video-card";
+
+    const top = document.createElement("div");
+    top.className = "video-top";
+    top.innerHTML = `
+      <span class="video-label">Відео</span>
+      <div class="heart">${HEART}<span>${i + 1}</span></div>`;
+
+    const box = document.createElement("div");
+    box.className = "video-box";
+    box.style.position = "relative";
+    box.style.cursor = "pointer";
+
+    // Обложка, которая видна до нажатия
+    const cover = document.createElement("img");
+    cover.src = work.cover;
+    cover.alt = work.title;
+    cover.style.cssText = "position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;z-index:1;";
+
+    const video = document.createElement("video");
+    video.src = work.file;
+    video.controls = true;
+    video.playsInline = true;
+    video.preload = "metadata";
+    video.setAttribute("aria-label", work.title);
+    video.style.display = "none";
+
+    // По нажатию скрываем обложку, показываем видео и запускаем
+    const start = () => {
+      cover.style.display = "none";
+      video.style.display = "block";
+      video.play();
+    };
+    cover.addEventListener("click", start);
+
+    box.appendChild(video);
+    box.appendChild(cover);
+
+    card.appendChild(top);
+    card.appendChild(box);
+    list.appendChild(card);
+  });
 </script>
 
 </body>
