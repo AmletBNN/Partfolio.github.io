@@ -425,7 +425,6 @@
 <footer>© Анастасія. Усі права захищені.</footer>
 
 <script>
-  // Файли лежать поруч із index.html. Додавайте нові рядки за зразком.
   const works = [
     { title: "Відео 1", file: "video1.mp4", cover: "cover1.jpg" },
     { title: "Відео 2", file: "video2.mp4", cover: "cover2.jpg" },
@@ -437,7 +436,14 @@
 
   const HEART = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21C5 15 2 11 2 7.5 2 4.5 4.5 2.5 7 2.5c2 0 3.5 1.2 5 3 1.5-1.8 3-3 5-3 2.5 0 5 2 5 5 0 3.5-3 7.5-10 13.5z"/></svg>';
   const list = document.getElementById("works-list");
-  const allVideos = [];
+  const players = [];
+
+  function pauseOthers(current) {
+    players.forEach(p => {
+      if (p.video !== current) p.video.pause();
+    });
+  }
+
   works.forEach((work, i) => {
     const card = document.createElement("div");
     card.className = "video-card";
@@ -465,29 +471,40 @@
     cover.alt = work.title;
     cover.style.cssText = "position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;z-index:1;cursor:pointer;";
 
-    // Если обложки нет, сразу показываем видео
+    // Если обложки нет, показываем видео сразу
     cover.onerror = () => {
       cover.remove();
       video.style.display = "block";
     };
 
-    // По нажатию скрываем обложку и запускаем видео
-    cover.addEventListener("click", () => {
-      allVideos.forEach(v => {
-        if (v !== video) v.pause();
-      });
+    const showCover = () => {
+      cover.style.display = "block";
+    };
+    const hideCover = () => {
       cover.style.display = "none";
       video.style.display = "block";
+    };
+
+    // Запуск по обложке
+    cover.addEventListener("click", () => {
+      pauseOthers(video);
+      hideCover();
       video.play();
     });
+
+    // Запуск через плеер
     video.addEventListener("play", () => {
-      allVideos.forEach(v => {
-        if (v !== video) v.pause();
-      });
+      pauseOthers(video);
+      hideCover();
     });
 
+    // Остановка: возвращаем обложку
+    video.addEventListener("pause", showCover);
+    video.addEventListener("ended", showCover);
+
+    players.push({ video });
+
     box.appendChild(video);
-    allVideos.push(video);
     box.appendChild(cover);
     card.appendChild(top);
     card.appendChild(box);
